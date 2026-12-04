@@ -99469,7 +99469,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -99571,7 +99571,7 @@ metadata:
     app.kubernetes.io/component: admin-secret
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -99635,7 +99635,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-config-dashboards
   namespace: monitoring
@@ -99663,7 +99663,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -102430,7 +102430,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-clusterrole
 rules:
@@ -102872,7 +102872,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-clusterrolebinding
 roleRef:
@@ -102958,7 +102958,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -103384,7 +103384,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -103407,7 +103407,7 @@ spec:
       labels:
         app.kubernetes.io/instance: kube-prometheus-stack
         app.kubernetes.io/name: grafana
-        app.kubernetes.io/version: 13.3.1
+        app.kubernetes.io/version: 13.3.2
     spec:
       automountServiceAccountToken: true
       containers:
@@ -103514,7 +103514,7 @@ spec:
           value: /etc/grafana/provisioning
         - name: GF_UNIFIED_STORAGE_INDEX_PATH
           value: /var/lib/grafana-search/bleve
-        image: docker.io/grafana/grafana:13.3.1
+        image: docker.io/grafana/grafana:13.3.2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 10
@@ -103797,7 +103797,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -103903,7 +103903,7 @@ spec:
   alertmanagerConfigSelector: {}
   automountServiceAccountToken: false
   externalUrl: http://alertmanager-prod.localhost/
-  image: quay.io/prometheus/alertmanager:v0.35.0
+  image: quay.io/prometheus/alertmanager:v0.35.1
   imagePullPolicy: IfNotPresent
   listenLocal: false
   logFormat: logfmt
@@ -103923,7 +103923,7 @@ spec:
     seccompProfile:
       type: RuntimeDefault
   serviceAccountName: kube-prometheus-stack-alertmanager
-  version: v0.35.0
+  version: v0.35.1
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingWebhookConfiguration
@@ -107805,7 +107805,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
     release: kube-prometheus-stack
   name: kube-prometheus-stack-grafana
@@ -108393,7 +108393,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
@@ -108436,7 +108436,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
@@ -108572,7 +108572,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
+    app.kubernetes.io/version: 13.3.2
     helm.sh/chart: grafana-14.7.1
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
