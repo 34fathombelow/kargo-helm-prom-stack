@@ -99863,7 +99863,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -99965,7 +99965,7 @@ metadata:
     app.kubernetes.io/component: admin-secret
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -100029,7 +100029,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-config-dashboards
   namespace: monitoring
@@ -100191,7 +100191,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-sidecar-reload
   namespace: monitoring
@@ -100219,7 +100219,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -102986,7 +102986,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-clusterrole
 rules:
@@ -103428,7 +103428,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-clusterrolebinding
 roleRef:
@@ -103514,7 +103514,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -103940,7 +103940,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -103964,7 +103964,7 @@ spec:
       labels:
         app.kubernetes.io/instance: kube-prometheus-stack
         app.kubernetes.io/name: grafana
-        app.kubernetes.io/version: 13.3.2
+        app.kubernetes.io/version: 13.4.0
     spec:
       automountServiceAccountToken: true
       containers:
@@ -104081,7 +104081,7 @@ spec:
           value: /etc/grafana/provisioning
         - name: GF_UNIFIED_STORAGE_INDEX_PATH
           value: /var/lib/grafana-search/bleve
-        image: docker.io/grafana/grafana:13.3.2
+        image: docker.io/grafana/grafana:13.4.0
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 10
@@ -104368,7 +104368,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -104578,7 +104578,7 @@ spec:
   enableOTLPReceiver: false
   externalUrl: http://prometheus-prod.localhost/
   hostNetwork: false
-  image: quay.io/prometheus/prometheus:v3.16.0
+  image: quay.io/prometheus/prometheus:v3.17.0
   imagePullPolicy: IfNotPresent
   listenLocal: false
   logFormat: logfmt
@@ -104621,7 +104621,7 @@ spec:
   shards: 1
   tsdb:
     outOfOrderTimeWindow: 0s
-  version: v3.16.0
+  version: v3.17.0
   walCompression: true
 ---
 apiVersion: monitoring.coreos.com/v1
@@ -108428,7 +108428,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
     release: kube-prometheus-stack
   name: kube-prometheus-stack-grafana
@@ -109016,7 +109016,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
@@ -109059,7 +109059,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
@@ -109195,7 +109195,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.2
+    app.kubernetes.io/version: 13.4.0
     helm.sh/chart: grafana-15.1.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
