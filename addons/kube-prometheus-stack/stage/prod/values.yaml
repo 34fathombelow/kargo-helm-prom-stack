@@ -10,7 +10,7 @@ alertmanager:
       - /
 grafana:
   image:
-    tag: 13.3.2
+    tag: 13.4.0
   adminPassword: admin
   sidecar:
     dashboards:
@@ -35,7 +35,7 @@ grafana:
 prometheus:
   prometheusSpec:
     image:
-      tag: v3.16.0
+      tag: v3.17.0
   ingress:
     enabled: true
     hosts:
