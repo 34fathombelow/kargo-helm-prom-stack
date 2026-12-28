@@ -21645,12 +21645,378 @@ data:
           "type": "timeseries"
         },
         {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "Share of time when at least one task (WAITING) or all active tasks (STALLED) wait for CPU. If several pods are selected, the highest value is shown. Requires Kubernetes 1.34+, cgroup v2 and PSI enabled on the nodes, otherwise the panel is empty or shows zero.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "Percent",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 25,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 30
+          },
+          "id": 65,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Max",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.2.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_cpu_waiting_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} WAITING",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_cpu_stalled_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} STALLED",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "CPU Pressure (PSI) by container",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "Share of time when at least one task (WAITING) or all active tasks (STALLED) wait for memory. If several pods are selected, the highest value is shown. Requires Kubernetes 1.34+, cgroup v2 and PSI enabled on the nodes, otherwise the panel is empty or shows zero.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "Percent",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 25,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 38
+          },
+          "id": 66,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Max",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.2.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_memory_waiting_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} WAITING",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_memory_stalled_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} STALLED",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "Memory Pressure (PSI) by container",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "Share of time when at least one task (WAITING) or all active tasks (STALLED) wait for disk I/O. If several pods are selected, the highest value is shown. Requires Kubernetes 1.34+, cgroup v2 and PSI enabled on the nodes, otherwise the panel is empty or shows zero.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "Percent",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 25,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 38
+          },
+          "id": 67,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Max",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.2.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_io_waiting_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} WAITING",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "max(rate(container_pressure_io_stalled_seconds_total{namespace=\"$namespace\", pod=~\"$pod\", image!=\"\", container!=\"\", cluster=\"$cluster\"}[$__rate_interval])) by (container)",
+              "interval": "$resolution",
+              "legendFormat": "{{ container }} STALLED",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "I/O Pressure (PSI) by container",
+          "type": "timeseries"
+        },
+        {
           "collapsed": false,
           "gridPos": {
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 38
+            "y": 46
           },
           "id": 62,
           "panels": [],
@@ -21725,7 +22091,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 39
+            "y": 47
           },
           "id": 60,
           "options": {
@@ -21828,7 +22194,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 39
+            "y": 47
           },
           "id": 61,
           "options": {
@@ -21950,7 +22316,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 47
+            "y": 55
           },
           "id": 63,
           "options": {
@@ -22110,7 +22476,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 47
+            "y": 55
           },
           "id": 64,
           "options": {
@@ -22190,7 +22556,7 @@ data:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 55
+            "y": 63
           },
           "id": 45,
           "panels": [],
@@ -22263,7 +22629,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 56
+            "y": 64
           },
           "id": 31,
           "options": {
@@ -22373,7 +22739,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 56
+            "y": 64
           },
           "id": 34,
           "options": {
@@ -22483,7 +22849,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 64
+            "y": 72
           },
           "id": 36,
           "options": {
@@ -22593,7 +22959,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 64
+            "y": 72
           },
           "id": 37,
           "options": {
@@ -22809,7 +23175,7 @@ data:
       "timezone": "",
       "title": "Kubernetes / Views / Pods",
       "uid": "k8s_views_pods",
-      "version": 43,
+      "version": 44,
       "weekStart": ""
     }
 kind: ConfigMap
@@ -100329,7 +100695,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 ---
@@ -100376,8 +100742,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-alertmanager
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-alertmanager
@@ -100394,8 +100760,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -100412,8 +100778,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -100431,7 +100797,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 type: Opaque
@@ -100446,8 +100812,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: alertmanager-kube-prometheus-stack-alertmanager
@@ -100465,8 +100831,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus-token
@@ -100495,7 +100861,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-config-dashboards
   namespace: monitoring
 ---
@@ -100657,7 +101023,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-sidecar-reload
   namespace: monitoring
 ---
@@ -100685,7 +101051,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 ---
@@ -100727,8 +101093,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_datasource: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -100770,8 +101136,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -100853,8 +101219,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -100966,8 +101332,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101023,8 +101389,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101088,8 +101454,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101128,8 +101494,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101234,8 +101600,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101417,8 +101783,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101497,8 +101863,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101691,8 +102057,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101798,8 +102164,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -101848,8 +102214,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102057,8 +102423,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102254,8 +102620,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102459,8 +102825,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102573,8 +102939,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102663,8 +103029,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102810,8 +103176,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102861,8 +103227,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102907,8 +103273,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -102974,8 +103340,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103049,8 +103415,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103120,8 +103486,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103173,8 +103539,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103224,8 +103590,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103280,8 +103646,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103339,8 +103705,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103408,8 +103774,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103488,8 +103854,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     grafana_dashboard: "1"
     heritage: Helm
     release: kube-prometheus-stack
@@ -103503,7 +103869,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-clusterrole
 rules:
 - apiGroups:
@@ -103737,8 +104103,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -103898,8 +104264,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -103945,7 +104311,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-clusterrolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -103988,8 +104354,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -104010,8 +104376,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -104031,7 +104397,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -104104,8 +104470,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
     self-monitor: "true"
@@ -104135,8 +104501,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     jobLabel: coredns
     release: kube-prometheus-stack
@@ -104160,8 +104526,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     jobLabel: kube-controller-manager
     release: kube-prometheus-stack
@@ -104186,8 +104552,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     jobLabel: kube-etcd
     release: kube-prometheus-stack
@@ -104212,8 +104578,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     jobLabel: kube-proxy
     release: kube-prometheus-stack
@@ -104238,8 +104604,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     jobLabel: kube-scheduler
     release: kube-prometheus-stack
@@ -104266,8 +104632,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -104290,8 +104656,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
     self-monitor: "true"
@@ -104457,7 +104823,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -104511,7 +104877,7 @@ spec:
             secretKeyRef:
               key: admin-password
               name: kube-prometheus-stack-grafana
-        image: quay.io/kiwigrid/k8s-sidecar:2.18.1
+        image: quay.io/kiwigrid/k8s-sidecar:2.20.0
         imagePullPolicy: IfNotPresent
         name: grafana-sc-dashboard
         securityContext:
@@ -104555,7 +104921,7 @@ spec:
             secretKeyRef:
               key: admin-password
               name: kube-prometheus-stack-grafana
-        image: quay.io/kiwigrid/k8s-sidecar:2.18.1
+        image: quay.io/kiwigrid/k8s-sidecar:2.20.0
         imagePullPolicy: IfNotPresent
         name: grafana-sc-datasources
         securityContext:
@@ -104777,8 +105143,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -104885,7 +105251,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana
   namespace: monitoring
 spec:
@@ -104909,8 +105275,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-alertmanager
@@ -104936,8 +105302,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -104963,8 +105329,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-alertmanager
@@ -105022,8 +105388,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -105059,8 +105425,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -105148,8 +105514,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-alertmanager.rules
@@ -105320,8 +105686,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-config-reloaders
@@ -105351,8 +105717,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-etcd
@@ -105566,8 +105932,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-general.rules
@@ -105626,8 +105992,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-cpu-usage-seconds-tot
@@ -105659,8 +106025,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-memory-cache
@@ -105684,8 +106050,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-memory-rss
@@ -105709,8 +106075,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-memory-swap
@@ -105734,8 +106100,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-memory-working-set-by
@@ -105759,8 +106125,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.container-resource
@@ -105846,8 +106212,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-k8s.rules.pod-owner
@@ -105992,8 +106358,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-apiserver-availability.rules
@@ -106114,8 +106480,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-apiserver-burnrate.rules
@@ -106372,8 +106738,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-apiserver-histogram.rules
@@ -106403,8 +106769,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-apiserver-slos
@@ -106482,8 +106848,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-prometheus-general.rules
@@ -106505,8 +106871,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-prometheus-node-recording.rules
@@ -106540,8 +106906,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-scheduler.rules
@@ -106604,8 +106970,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-state-metrics
@@ -106679,8 +107045,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubelet.rules
@@ -106728,8 +107094,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-apps
@@ -107059,8 +107425,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-resources
@@ -107274,8 +107640,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-storage
@@ -107400,8 +107766,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system-apiserver
@@ -107501,8 +107867,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system-controller-manager
@@ -107540,8 +107906,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system-kube-proxy
@@ -107577,8 +107943,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system-kubelet
@@ -107804,8 +108170,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system-scheduler
@@ -107842,8 +108208,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubernetes-system
@@ -107887,8 +108253,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-node-exporter.rules
@@ -107988,8 +108354,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-node-exporter
@@ -108358,8 +108724,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-node-network
@@ -108387,8 +108753,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-node.rules
@@ -108442,8 +108808,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus-operator
@@ -108608,8 +108974,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -108950,7 +109316,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
     release: kube-prometheus-stack
   name: kube-prometheus-stack-grafana
   namespace: monitoring
@@ -109028,8 +109394,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-alertmanager
@@ -109058,8 +109424,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-coredns
@@ -109089,8 +109455,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-apiserver
@@ -109139,8 +109505,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-controller-manager
@@ -109177,8 +109543,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-etcd
@@ -109208,8 +109574,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-proxy
@@ -109239,8 +109605,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kube-scheduler
@@ -109277,8 +109643,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-kubelet
@@ -109412,8 +109778,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-operator
@@ -109446,8 +109812,8 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-prometheus
@@ -109477,8 +109843,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109538,7 +109904,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 ---
@@ -109556,8 +109922,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109581,7 +109947,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 ---
@@ -109598,8 +109964,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109629,8 +109995,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109656,8 +110022,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109692,8 +110058,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission
@@ -109717,7 +110083,7 @@ metadata:
     app.kubernetes.io/instance: kube-prometheus-stack
     app.kubernetes.io/name: grafana
     app.kubernetes.io/version: 13.4.1
-    helm.sh/chart: grafana-15.5.4
+    helm.sh/chart: grafana-15.7.0
   name: kube-prometheus-stack-grafana-test
   namespace: monitoring
 spec:
@@ -109772,8 +110138,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission-create
@@ -109788,8 +110154,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
         app.kubernetes.io/part-of: kube-prometheus-stack
-        app.kubernetes.io/version: 96.9.5
-        chart: kube-prometheus-stack-96.9.5
+        app.kubernetes.io/version: 96.11.1
+        chart: kube-prometheus-stack-96.11.1
         heritage: Helm
         release: kube-prometheus-stack
       name: kube-prometheus-stack-admission-create
@@ -109801,7 +110167,7 @@ spec:
         - --namespace=monitoring
         - --secret-name=kube-prometheus-stack-admission
         - --secret-type=kubernetes.io/tls
-        image: ghcr.io/jkroepke/kube-webhook-certgen:1.11.3
+        image: ghcr.io/jkroepke/kube-webhook-certgen:1.11.4
         imagePullPolicy: IfNotPresent
         name: create
         resources: {}
@@ -109836,8 +110202,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 96.9.5
-    chart: kube-prometheus-stack-96.9.5
+    app.kubernetes.io/version: 96.11.1
+    chart: kube-prometheus-stack-96.11.1
     heritage: Helm
     release: kube-prometheus-stack
   name: kube-prometheus-stack-admission-patch
@@ -109852,8 +110218,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
         app.kubernetes.io/part-of: kube-prometheus-stack
-        app.kubernetes.io/version: 96.9.5
-        chart: kube-prometheus-stack-96.9.5
+        app.kubernetes.io/version: 96.11.1
+        chart: kube-prometheus-stack-96.11.1
         heritage: Helm
         release: kube-prometheus-stack
       name: kube-prometheus-stack-admission-patch
@@ -109865,7 +110231,7 @@ spec:
         - --namespace=monitoring
         - --secret-name=kube-prometheus-stack-admission
         - --patch-failure-policy=
-        image: ghcr.io/jkroepke/kube-webhook-certgen:1.11.3
+        image: ghcr.io/jkroepke/kube-webhook-certgen:1.11.4
         imagePullPolicy: IfNotPresent
         name: patch
         resources: {}
