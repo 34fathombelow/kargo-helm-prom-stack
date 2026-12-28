@@ -10,7 +10,7 @@ alertmanager:
       - /
 grafana:
   image:
-    tag: 13.4.0
+    tag: 13.4.1
   adminPassword: admin
   sidecar:
     dashboards:
